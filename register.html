@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REGISTER</title>
+    <link rel="icon" href="https://icons.veryicon.com/png/o/miscellaneous/simple-line-icon/authentication-16.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<style>
+    body{
+    border: 0;
+    padding: 0;
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+}
+.parentMost
+{
+    background-image: url("https://t3.ftcdn.net/jpg/02/92/90/56/360_F_292905667_yFUJNJPngYeRNlrRL4hApHWxuYyRY4kN.jpg");
+    background-size: cover;
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    align-items: center;
+}
+.container
+{
+    width: 30%;
+    height: 80%;
+    background-color: rgba(0, 0, 255, 0.4);
+    border-radius: 12px;
+    margin-left: 60%;
+    display: flex;
+    align-items: center;
+    gap: 2.5%;
+    color: white;
+    flex-direction: column;
+    justify-content: center;
+}
+.create
+{
+    margin-top: 2%;
+}
+.div1
+{
+    width: 85%;
+}
+input{
+    width: 100%;
+    height: 40%;
+    background-color: rgba(0, 0, 255, 0.3);
+    border-radius: 4px;
+    border: 0;
+    padding-left: 2%;
+    color: white;
+}
+input::placeholder{
+    color: rgba(255, 255, 255, 0.7);
+}
+input:focus
+{
+    outline: none;
+}
+button{
+    width: 85%;
+    height: 6%;
+    background-color: white;
+    border-radius: 4px;
+    text-align: center;
+    border: 0;
+    transition: all 0.2s ease-in-out;
+    font-weight: bold;
+}
+button:hover{
+    cursor: pointer;
+    transform: scale(1.1);
+}
+.parentDiv
+{
+    width: 100%;
+    display: flex;
+    gap: 5%;
+    justify-content: center;
+    height: 7%;
+}
+.innerDiv
+{
+    width: 20%;
+    height: 100%;
+}
+.google, .facebook{
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    color: white;
+}
+.google
+{
+    background-color: red;
+}
+.facebook{
+    background-color: blue;
+}
+a{
+    color: white;
+}
+a:hover
+{
+    cursor: pointer;
+}
+
+.textDiv
+{
+    text-align: center;
+}
+
+@media (max-width: 900px)
+{
+    .parentMost
+    {
+        justify-content: center;
+    }
+    .container{
+        margin: 0;
+    }
+}
+@media (min-width: 900px) and (max-width: 1100px)
+{
+    .google, .facebook{
+        transform: scale(0.75);
+    }
+    .container
+    {
+        width: 37%;
+    }
+}
+@media (min-width: 700px) and (max-width: 900px)
+{
+    .container
+    {
+        width: 50%;
+    }
+    .google, .facebook{
+        transform: scale(0.7);
+    }
+}
+@media (min-width: 480px) and (max-width: 700px)
+{
+    .container
+    {
+        width: 65%;
+    }
+    .google, .facebook{
+        transform: scale(0.7);
+    }
+}
+@media (max-width: 480px)
+{
+    .container
+    {
+        width: 85%;
+    }
+    .google, .facebook{
+        transform: scale(0.7);
+    }
+    .innerDiv
+    {
+        width: 30%;
+    }
+
+}
+
+@media(max-width: 480px) and (min-width: 325px)
+{
+.textDiv
+    {
+        font-size: small;
+    }
+}
+
+@media(max-width: 325px)
+{
+.textDiv
+    {
+        font-size: x-small;
+    }
+}
+</style>
+<body>
+    <div class="parentMost">
+        <div class="container">
+            <div style="text-align: center;"><h1>Create Account</h1></div>
+            <div class="div1">
+        <h4>Username</h4>
+        <input type="text" class="name" placeholder="Username">
+        </div>
+            <div class="div1">
+        <h4>Email</h4>
+        <input type="text" class="email" placeholder="Email or Phone">
+        </div>
+        <div class="div1">
+        <h4>Password</h4>
+        <input type="password" class="password" placeholder="Password">
+        </div>
+        <button class="create">Create Account</button>
+        <div class="parentDiv">
+            <div class="inner1 innerDiv"><button class="google"><i class="fa-brands fa-google"></i>Google</button></div>
+            <div class="inner2 innerDiv"><button class="facebook"><i class="fa-brands fa-facebook-f"></i>Facebook</button></div>
+        </div>
+        <div class="textDiv">Already have an account? <a href="./login.html">Login Here</a></div>
+        </div>
+    </div>
+
+    <script src="./register.js" type="module"></script>
+</body>
+</html>

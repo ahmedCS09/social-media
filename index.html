@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AUTHENTICATION</title>
+    <link rel="icon" href="./Assets/authentication1.png">
+</head>
+<style>
+    body{
+        margin: 0;
+        padding: 0;
+        border: 0;
+        background-image: url("./Assets/authentication_main.jpg");
+        background-size: cover;
+        background-position: center;
+    }
+    .parentMost
+{
+        margin: 0;
+        padding: 0;
+        border: 0;
+        background-size: cover;
+        width: 100vw;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+}
+button
+{
+    width: auto;
+    height: auto;
+    border-radius: 5px;
+    background-color: black;
+    color: white;
+    animation: slide 0.75s ease-in-out forwards;
+    transition: all 0.2s ease-in-out;
+    position: absolute;
+}
+button:hover
+{
+    cursor: pointer;
+    transform: scale(1.2);
+}
+@keyframes slide
+{
+    0%
+    {
+      top: 0%;
+    }
+    100%
+    {
+      top: 80%;
+    }
+}
+
+@media(max-width: 425px)
+{
+    button{
+          transform: scale(0.8);
+    }
+}
+
+</style>
+<body>
+    <div class="parentMost">
+    <button class="start"><h1>Get Started</h1></button>
+    </div>
+
+    <script src="./main.js" type="module"></script>
+</body>
+</html>

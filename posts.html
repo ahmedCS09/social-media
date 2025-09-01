@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POSTS</title>
+    <link rel="icon" href="./Assets/authentication1.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-SgOJa3DmI69IUzQ2PVdRZhwQ+dy64/BUtbMJw1MZ8t5HZApcHrRKUc4W0kG879m7" crossorigin="anonymous">
+    <style>
+        body {
+            padding: 0;
+            border: 0;
+            margin: 0;
+            background-image: url("./Assets/post1.jpg");
+            background-size: cover;
+            overflow-x: hidden;
+        }
+
+        html {
+            overflow-x: hidden;
+        }
+
+        .cards {
+            display: flex;
+            justify-content: space-evenly;
+            position: relative;
+            flex-wrap: wrap;
+            gap: 10px;
+            width: 95vw;
+        }
+
+        .card{
+            background-color: rgba(255, 255, 255, 0.8);
+        }
+
+        h1 {
+            font-weight: bold;
+            text-align: center;
+            color: white;
+        }
+
+        .mainDiv {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1.5vw;
+        }
+
+        input {
+            width: 275px;
+            height: 30px;
+            border-radius: 20px;
+            background-color: rgb(171, 171, 171);
+            border: 0;
+            padding-left: 4%;
+            margin-top: 1%;
+        }
+
+        input:hover {
+            background-color: rgb(210, 210, 210);
+            cursor: pointer;
+        }
+
+        .heading {
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .posts {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        i {
+            transform: scale(1.5);
+
+        }
+
+        .logoDiv {
+            color: blue;
+            font-size: xx-large;
+            font-weight: bold;
+            padding-left: 1vw;
+        }
+
+        nav {
+            background-color: rgb(0, 0, 70);
+            height: auto;
+        }
+
+        .message {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.75);
+            text-align: center;
+            padding-top: 10px;
+            margin-left: -24vw;
+        }
+
+        .friends {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.75);
+            text-align: center;
+            padding-top: 10px;
+            margin-left: 2.5vw;
+        }
+
+        .message:hover,
+        .friends:hover {
+            background-color: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+        }
+
+        .dashboard {
+            position: absolute;
+            right: 7px;
+            bottom: 12px;
+        }
+
+        .edit-btn,
+        .del-btn {
+            position: absolute;
+            border-radius: 10px;
+            border: 0;
+        }
+
+        .edit-btn {
+            right: 22%;
+            background-color: rgba(0, 0, 255, 0.7);
+        }
+
+        .del-btn {
+            right: 5%;
+            background-color: rgba(255, 0, 0, 0.85);
+        }
+
+        .edit-btn:hover {
+            background-color: rgba(0, 0, 255, 0.85);
+            ;
+        }
+
+        .del-btn:hover {
+            background-color: red;
+        }
+
+        .update-btn {
+            display: none;
+        }
+
+        .post-card2 {
+            display: flex;
+            width: 100%;
+            height: 50px;
+            border: 1px solid black;
+            margin-top: 3%;
+            align-items: center;
+            padding-left: 5%;
+            position: relative;
+        }
+
+        .email-spn {
+            color: red;
+        }
+
+        .user-spn {
+            color: white;
+        }
+
+        .posts {
+            overflow-y: scroll;
+            height: 70%;
+            width: 100%;
+            gap: 10px;
+        }
+
+        .update-btn2 {
+            display: none;
+        }
+
+        .items2 {
+            width: 170px;
+            height: 70px;
+            overflow-y: scroll;
+            position: absolute;
+            top: 56px;
+            z-index: 1;
+            border-radius: 20px;
+            box-shadow: 2px 0px 2px whitesmoke;
+            transform: scale(0.75);
+            display: none;
+            right: -5px;
+        }
+
+        .friends2 {
+            display: inline;
+        }
+
+        .items2 li {
+            border-bottom: 1px solid black;
+            height: 35px;
+            background-color: whitesmoke;
+            padding: 5%;
+        }
+
+        .items2 li:last-child {
+            border: 0;
+        }
+
+        .dashboard2 {
+            top: 75px;
+            left: 7px;
+            right: unset;
+            position: absolute;
+        }
+
+        .card2 {
+            width: 30rem;
+            height: 30rem;
+        }
+
+        /* MEDIA QUERIES */
+
+        @media(max-width: 1055px) {
+            .card2 {
+                height: 18rem;
+            }
+        }
+
+        @media(max-width: 850px) {
+            .dashboard {
+                top: 75px;
+                left: 4px;
+                right: unset;
+                height: 40px;
+            }
+
+            .friends {
+                margin-left: 3.5vw;
+            }
+
+        }
+
+        @media(max-width: 950px) and (min-width: 850px) {
+
+            .message {
+                margin-left: -30vw;
+            }
+
+        }
+
+        @media(max-width: 850px) and (min-width: 650px) {
+
+            .logoDiv {
+                transform: scale(0.9);
+            }
+
+            .message,
+            .friends,
+            button,
+            .create-btn {
+                transform: scale(0.85);
+            }
+
+        }
+
+        @media(min-width: 576px) {
+            .dashboard2 {
+                display: none;
+            }
+        }
+
+        @media(max-width: 650px) and (min-width: 575px) {
+            .logoDiv {
+                transform: scale(0.8);
+            }
+
+            .message,
+            .friends,
+            button,
+            .create-btn {
+                transform: scale(0.8);
+            }
+        }
+
+        @media(max-width: 575px) {
+            nav {
+                margin-right: -10px;
+            }
+
+        }
+
+        @media(max-width: 575px) and (min-width: 425px) {
+            .logoDiv {
+                margin-left: -35px;
+                transform: scale(0.7);
+            }
+
+            button,
+            .create-btn {
+                transform: scale(0.8);
+            }
+
+            .menu-bar {
+                margin-right: 1%;
+            }
+
+            .dashboard2
+            {
+                left: 3px;
+            }
+        }
+
+        @media(max-width: 425px) and (min-width: 249px) {
+
+            button,
+            .create-btn {
+                transform: scale(0.65);
+            }
+
+            .items2 {
+                transform: scale(0.7);
+            }
+
+            .menu-bar {
+                margin-right: 1%;
+            }
+            .posts-heading
+            {
+                transform: scale(0.9);
+            }
+
+        input
+            {
+                width: 75vw;
+                transform: scale(0.8);
+                font-size: smaller;
+            }
+
+            .dashboard2
+            {
+                left: -8px;
+                top: 65px;
+            }
+
+        }
+
+        @media(max-width: 249px) and (min-width: 207px) {
+
+            .dashboard2 {
+                left: -12px;
+                top: 65px;
+                transform: scale(0.6);
+            }
+
+            .items2 {
+                transform: scale(0.7);
+            }
+
+            .menu-bar {
+                margin-right: 1%;
+            }
+
+              .posts-heading
+            {
+                transform: scale(0.8);
+            }
+
+            .email-spn
+            {
+                transform: scale(0.9);
+            }
+
+            input
+            {
+                width: 75vw;
+                transform: scale(0.8);
+                font-size: small;
+            }
+
+            button, .create-btn
+            {
+                transform: scale(0.6);
+            }
+
+            .del-btn
+            {
+                right: -5%;
+            }
+
+        }
+
+        @media(max-width: 207px) and (min-width: 145px) {
+
+            .menu-bar {
+                margin-left: 70%;
+                margin-top: -50px;
+            }
+
+            .items2 {
+                transform: scale(0.6);
+            }
+
+            .posts-heading
+            {
+                transform: scale(0.7);
+            }
+
+        }
+
+        @media(max-width: 207px) {
+            .dashboard2 {
+                left: -18px;
+                top: 65px;
+            }
+
+            input
+            {
+                width: 100vw;
+                transform: scale(0.8);
+                font-size: x-small;
+            }
+
+            .del-btn
+            {
+                right: -5%;
+            }
+
+            button,
+            .create-btn {
+                transform: scale(0.5);
+            }
+            .items2
+            {
+                transform: scale(0.5);
+                right: -15px;
+                top: 50px;
+            }
+
+            .email-spn
+            {
+                transform: scale(0.5);
+            }
+
+        }
+
+        @media(max-width: 425px) {
+            .logoDiv span {
+                display: none;
+            }
+                        .logoDiv {
+                transform: scale(0.75);
+            }
+
+                        .user-spn{
+display: none;
+            }
+        }
+
+        @media(max-width: 144px) {
+
+            .menu-bar {
+                margin-left: 60%;
+                margin-top: -50px;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-sm">
+        <div class="container-fluid">
+            <div class="logoDiv">
+                <i class="fa-brands fa-facebook"></i>
+                <span>facebook</span>
+            </div>
+            <button class="navbar-toggler menu-bar" style = "color: white; transform: scale(0.7);" type="button" data-bs-toggle="collapse">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <div class="items1 d-none d-sm-block" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-lg-0">
+                    <li class="nav-item message">
+                        <div>
+                            <i class="fa-brands fa-facebook-messenger"></i>
+                        </div>
+                    </li>
+                    <li class="nav-item friends">
+                        <div>
+                            <i class="fa-solid fa-user-group"></i>
+                        </div>
+                    </li>
+                </ul>
+
+                <button type="button" class="btn btn-primary dashboard">Dashboard</button>
+
+            </div>
+
+            <div class="items2 d-sm-none" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <div class="message2">
+                            <i class="fa-brands fa-facebook-messenger" style="transform: scale(0.85);"></i>
+                            Messages
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="friends2">
+                            <i class="fa-solid fa-user-group" style="transform: scale(0.85);"></i>
+                            Friends
+                        </div>
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <button type="button" class="btn btn-primary dashboard2">Dashboard</button>
+
+        </div>
+    </nav>
+
+    <br>
+    <br>
+    <h1 class="posts-heading">POSTS</h1>
+    <h3 style="text-align: center;" class="username"></h3>
+    <div style="display: flex; justify-content: center;">
+        <div class="cards">
+            <div class="card" style="width: 30rem; height: 7rem;">
+                <div class="card-body">
+                    <div class="mainDiv">
+                        <input type="text" class="post-text" placeholder="What's on your mind?">
+                        <a tabindex="0" class="btn btn-success create-btn popover-dismiss" role="button"
+                            data-bs-toggle="popover" data-bs-trigger="click">Create</a>
+                        <button type="button" class="btn btn-success update-btn">Update</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card card2">
+                <div class="heading">
+                    <h2>Your Posts</h2>
+                    <button type="button" class="btn btn-success show-btn">Show Posts</button>
+                </div>
+                <br>
+                <div class="mainDiv mainDiv2">
+                    <input type="text" class="post-text2" placeholder="Want to edit?">
+                    <button type="button" class="btn btn-success update-btn2">Update</button>
+                </div>
+                <br>
+                <div class="posts"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./posts.js" type="module"></script>
+</body>
+
+</html>
