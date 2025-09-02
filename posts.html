@@ -48,7 +48,7 @@
             display: flex;
             justify-content: center;
             flex-wrap: wrap;
-            gap: 1.5vw;
+            gap: 5px;
         }
 
         input {
@@ -69,6 +69,7 @@
         .heading {
             font-weight: bold;
             text-align: center;
+            color: rgb(0, 0, 70);
         }
 
         .posts {
@@ -462,6 +463,11 @@
                         .user-spn{
 display: none;
             }
+
+            .card2 br
+            {
+                display: none;
+            }
         }
 
         @media(max-width: 144px) {
@@ -554,7 +560,7 @@ display: none;
                     <input type="text" class="post-text2" placeholder="Want to edit?">
                     <button type="button" class="btn btn-success update-btn2">Update</button>
                 </div>
-                <br>
+                
                 <div class="posts"></div>
             </div>
         </div>

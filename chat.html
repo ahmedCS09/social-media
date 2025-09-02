@@ -16,17 +16,17 @@
             padding: 0;
             margin: 0;
             border: 0;
-            overflow-x: hidden;
+            overflow: hidden;
         }
 
         html{
-            overflow-x: hidden;
+            overflow: hidden;
         }
 
         .parentMost {
             display: flex;
             background-size: cover;
-            height: 91.2vh;
+            height: 92.4vh;
         }
 
         .real-chat {
@@ -62,6 +62,7 @@
             border-radius: 0;
             height: 40px;
             z-index: 1;
+            width: 
         }
 
         .vertical {
@@ -77,7 +78,7 @@
 
         nav {
             background-color: rgb(33, 188, 64);
-            height: auto;
+            height: 8vh;
         }
 
         .nav-chat {
@@ -93,7 +94,7 @@
             border-radius: 50%;
             background-color: rgb(33, 188, 64);
             text-align: center;
-            padding-top: 1.2vh;
+            padding-top: 10px;
             color: whitesmoke;
             margin-top: 35%;
         }
@@ -132,7 +133,7 @@
         .left-msg {
             width: 150px;
             height: auto;
-            position: relative;
+            position: absolute;
             background-color: grey;
             border-radius: 10px;
             color: white;
@@ -142,12 +143,11 @@
         }
 
         .right-msg {
-            align-self: flex-end;
-            margin-left: 75%;
+            right: 3%;
         }
 
         .left-msg {
-            margin-left: 4%;
+            left: 3%;
         }
 
         .msg-area {
@@ -161,8 +161,12 @@
             overflow-x: hidden;
             padding-top: 200px;
             color: rgba(0, 0, 0, 0.5);
-            text-align: center;
             flex-direction: column-reverse;
+        }
+
+        .no-chat
+        {
+          text-align: center;
         }
 
         .right-msg span, .left-msg span
@@ -394,6 +398,11 @@ display: none;
                 width: 100vw;
             }
 
+            .nav-chat
+            {
+              margin-top: -2%;
+            }
+
         }
 
         @media(max-width: 425px) and (min-width: 350px)
@@ -408,7 +417,7 @@ display: none;
 
           .friends i
           {
-            padding-top: 2.5vh;
+            padding-top: 15px;
             transform: scale(2);
           }
         }
@@ -462,7 +471,7 @@ display: none;
           .friends i
           {
             transform: scale(1.4);
-            padding-top: 2vh;
+            padding-top: 12px;
           }
 
           .posts
