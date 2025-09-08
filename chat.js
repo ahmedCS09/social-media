@@ -1,7 +1,20 @@
 import { query, doc, db, collection, or, and, onSnapshot, where, addDoc, serverTimestamp, orderBy, onAuthStateChanged, getAuth, setDoc } from "./config.js";
 
+let vh = window.innerHeight * 0.01;
+document.documentElement.style.setProperty('--vh', `${vh}px`);
+
+window.addEventListener('resize', () => {
+  let vh = window.innerHeight * 0.01;
+  document.documentElement.style.setProperty('--vh', `${vh}px`);
+});
+
+
 let post = document.querySelector(".posts");
 let frnds = document.querySelector(".friends");
+let userBox = document.querySelector(".people");
+let chatBg = document.querySelector(".chat-bg");
+let chatBg2 = document.querySelector(".chat-bg2");
+let backIcon = document.querySelector(".back-icon");
 
 // FOR LONGER SCREENS
 let dash = document.querySelector(".dash");
@@ -27,14 +40,16 @@ dash2.addEventListener("click", () => {
    window.location.href = "./dashboard.html";
 });
 
+backIcon.addEventListener("click", () => {
+userBox.style.display = "block";
+chatBg2.style.display = "none";
+});
+
 let uid = "";
 let messages = [];
 let users = [];
 let selectedUser = "";
 let chatShow = null;
-let userBox = document.querySelector(".people");
-let chatBg = document.querySelector(".chat-bg");
-let chatBg2 = document.querySelector(".chat-bg2");
 
 // FOR LONGER SCREEN
 let chatBox = chatBg.querySelector(".msg-area");
@@ -78,7 +93,7 @@ let getChat = async (user) => {
 
             messages.push({ id: doc?.id, ...doc?.data() })
          });
-         messages = messages.sort((a, b) => b?.createdAt - a?.createdAt);
+         messages = messages.sort((a, b) => a?.createdAt - b?.createdAt);
          
          // FOR LARGER SCREEN
          renderChats();
@@ -129,6 +144,15 @@ window.addEventListener("resize", () => {
 
          // when resizing after clicking on user
          window.addEventListener("resize", () => {
+
+if(window.innerWidth > 425)
+{
+   backIcon.style.display = "none";
+}
+else{
+   backIcon.style.display = "block";
+}
+
             if(window.innerWidth > 576)
             {
                 chatBg.style.backgroundImage = "url('./Assets/chatting2.jpg')";
@@ -156,6 +180,7 @@ window.addEventListener("resize", () => {
             realChat2.style.display = "flex";
             username2.style.display = "block";
             username2.innerHTML = `<span>${user?.displayName}</span>`;
+            backIcon.style.display = "block";
          }
 
          else {
@@ -222,7 +247,19 @@ let renderChats2 = () => {
    messages.map((msg) => {
       let chatDiv = document.createElement("div");
       chatDiv.className = msg?.from == uid ? "right-msg" : "left-msg";
-      chatDiv.innerText = `${msg?.text}`;
+
+     // SHOW TIME IN CHAT
+      if(msg?.createdAt)
+      {
+      let timeInMins = msg?.createdAt.toMillis();
+      const date = new Date(timeInMins);
+      const formatTime = date.toLocaleTimeString(); 
+      chatDiv.innerHTML = msg?.text + `<span>${formatTime}</span>`;
+      }
+      else
+      {
+         chatDiv.innerHTML = msg?.text;
+      }
       chatBox2.appendChild(chatDiv);
    })
 };
