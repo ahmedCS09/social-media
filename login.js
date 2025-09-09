@@ -5,11 +5,12 @@ submit.addEventListener("click", (e) => {
 
 e.preventDefault();
 
-   const password = document.querySelector(".password").value;
-   const email = document.querySelector(".email").value
+   const name = document.querySelector(".name");
+   const password = document.querySelector(".password");
+   const email = document.querySelector(".email")
 
    const auth = getAuth();
-signInWithEmailAndPassword(auth, email, password)
+signInWithEmailAndPassword(auth, email.value, password.value)
   .then((userCredential) => {
     // Signed in 
     const user = userCredential.user;

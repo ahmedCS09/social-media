@@ -134,6 +134,7 @@
       width: 100%;
       height: 8%;
       padding: 5%;
+      border: 0.5px solid rgba(0, 0, 0, 0.2);
     }
 
     .user-card:hover {
@@ -169,11 +170,11 @@
       display: flex;
       gap: 5%;
       display: none;
-      overflow-y: scroll;
+      overflow-y: auto;
       overflow-x: hidden;
       padding-top: 200px;
       color: rgba(0, 0, 0, 0.5);
-      flex-direction: column-reverse;
+      flex-direction: column;
     }
 
     .no-chat {
@@ -281,6 +282,16 @@
     .back-icon
     {
       display: none;
+    }
+
+    .del-msg
+    {
+      position: absolute;
+      background-color: red;
+      top: 10px;
+      border-radius: 40%;
+      border: 0;
+      color: whitesmoke;
     }
 
     @keyframes slider {
@@ -554,6 +565,7 @@
       <div class="msg-area"></div>
       <div class="real-chat">
         <input type="text" placeholder="Message here">
+        
         <button type="button" class="btn send liveToastBtn"><i class="text-dark fa-regular fa-paper-plane"></i></button>
         <div class="toast-container position-fixed bottom-0 end-0 p-3">
           <div class="liveToast toast" role="alert" aria-live="assertive" aria-atomic="true">

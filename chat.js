@@ -1,13 +1,4 @@
-import { query, doc, db, collection, or, and, onSnapshot, where, addDoc, serverTimestamp, orderBy, onAuthStateChanged, getAuth, setDoc } from "./config.js";
-
-let vh = window.innerHeight * 0.01;
-document.documentElement.style.setProperty('--vh', `${vh}px`);
-
-window.addEventListener('resize', () => {
-  let vh = window.innerHeight * 0.01;
-  document.documentElement.style.setProperty('--vh', `${vh}px`);
-});
-
+import { query, doc, db, collection, or, and, onSnapshot, where, addDoc, serverTimestamp, orderBy, onAuthStateChanged, getAuth, setDoc, deleteDoc } from "./config.js";
 
 let post = document.querySelector(".posts");
 let frnds = document.querySelector(".friends");
@@ -93,7 +84,7 @@ let getChat = async (user) => {
 
             messages.push({ id: doc?.id, ...doc?.data() })
          });
-         messages = messages.sort((a, b) => a?.createdAt - b?.createdAt);
+         // messages = messages.sort((a, b) => b?.createdAt - a?.createdAt);
          
          // FOR LARGER SCREEN
          renderChats();
@@ -217,6 +208,21 @@ let renderChats = () => {
    messages.map((msg) => {
       let chatDiv = document.createElement("div");
       chatDiv.className = msg?.from == uid ? "right-msg" : "left-msg";
+      let delMsg = document.createElement("button")
+      delMsg.innerText = "X";
+      delMsg.className = "del-msg";
+      if (msg.from === uid)
+      {
+         delMsg.style.left = "-23px";
+      }
+      else
+      {
+         delMsg.style.right = "-23px";
+      }
+      delMsg.addEventListener("click", async() => {
+         alert("Message deleted successfully!!");
+await deleteDoc(doc(db, "messages", msg?.id));
+      });
 
       // SHOW TIME IN CHAT
       if(msg?.createdAt)
@@ -230,15 +236,17 @@ let renderChats = () => {
       {
          chatDiv.innerHTML = msg?.text;
       }
+      chatDiv.appendChild(delMsg);
       chatBox.appendChild(chatDiv);
    })
+   chatBox.scrollTop = chatBox.scrollHeight;
 };
 
 // FOR SHORTER SCREEN
 let renderChats2 = () => {
    chatBox2.innerHTML = "";
    if (messages.length < 1) {
-      let noChat = document.createElement("h1");
+      let noChat = document.createElement("h2");
       noChat.className = "no-chat";
       noChat.innerHTML = `<span>NO CHATS TO SHOW</span>`;
       chatBox2.appendChild(noChat);
@@ -247,6 +255,24 @@ let renderChats2 = () => {
    messages.map((msg) => {
       let chatDiv = document.createElement("div");
       chatDiv.className = msg?.from == uid ? "right-msg" : "left-msg";
+
+      let delMsg = document.createElement("button")
+      delMsg.innerText = "X";
+      delMsg.className = "del-msg";
+
+      if (msg.from === uid)
+      {
+         delMsg.style.left = "-23px";
+      }
+      else
+      {
+         delMsg.style.right = "-23px";
+      }
+
+      delMsg.addEventListener("click", async() => {
+         alert("Message deleted successfully!!");
+await deleteDoc(doc(db, "messages", msg?.id));
+      });
 
      // SHOW TIME IN CHAT
       if(msg?.createdAt)
@@ -260,8 +286,10 @@ let renderChats2 = () => {
       {
          chatDiv.innerHTML = msg?.text;
       }
+      chatDiv.appendChild(delMsg);
       chatBox2.appendChild(chatDiv);
    })
+   chatBox2.scrollTop = chatBox2.scrollHeight;
 };
 
 const q = query(collection(db, "users"));
@@ -287,7 +315,17 @@ let sendChat = async () => {
       }).then(() => {
 
          document.querySelector("input").value = "";
+
+               // TOAST
+const toast = document.querySelector(".liveToast");
+
+// Check if any toast triggers exist on the page
+if (toast) {
+   const toastBootstrap = bootstrap.Toast.getOrCreateInstance(toast)
+                toastBootstrap.show();
+}
       });
+
    }
    catch (error) {
       console.log(error);
@@ -306,7 +344,17 @@ let sendChat2 = async () => {
       }).then(() => {
 
          chatBg2.querySelector("input").value = "";
+
+                     // TOAST
+const toast = document.querySelector(".liveToast");
+
+// Check if any toast triggers exist on the page
+if (toast) {
+   const toastBootstrap = bootstrap.Toast.getOrCreateInstance(toast)
+                toastBootstrap.show();
+}
       });
+
    }
    catch (error) {
       console.log(error);
@@ -326,27 +374,3 @@ sendBtn2.addEventListener("click", () => {
    }
    sendChat2(chatBg2.querySelector("input").value);
 });
-
-// TOAST
-const toastTriggers = document.getElementsByClassName('liveToastBtn');
-const toastElements = document.getElementsByClassName('liveToast');
-
-// Check if any toast triggers exist on the page
-if (toastTriggers.length > 0) {
-    // Iterate over each button
-    for (let i = 0; i < toastTriggers.length; i++) {
-        const trigger = toastTriggers[i];
-        const toastEl = toastElements[i];
-
-        // Ensure both the trigger and the toast element exist
-        if (trigger && toastEl) {
-            // Get a Bootstrap Toast instance for the current toast element
-            const toastBootstrap = bootstrap.Toast.getOrCreateInstance(toastEl);
-
-            // Add the click listener to the current button
-            trigger.addEventListener('click', () => {
-                toastBootstrap.show();
-            });
-        }
-    }
-}

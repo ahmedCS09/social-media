@@ -168,6 +168,11 @@ let counter = document.createElement("span");
                await updateDoc(docc.ref, {
                   status: "accepted"
                });
+
+ const currentCount = parseInt(counter.innerText.split("-> ")[1] || "0");
+      if (currentCount > 0) {
+         counter.innerText = "";
+      }
                renderUsers();
             }
             catch (error) {
@@ -176,7 +181,7 @@ let counter = document.createElement("span");
          });
       });
 
-      counter.innerText = "Pending requests -> " + snapshot.size;
+      counter.innerHTML = "Pending requests -> " + snapshot.size;
    });
    delBtn.addEventListener("click", async () => {
 
