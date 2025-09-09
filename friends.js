@@ -82,7 +82,7 @@ onAuthStateChanged(auth, (user) => {
             });
 
             if (myFriends.innerHTML === "") {
-                myFriends.innerHTML = `<h1 class="friends-show">No Friends To Show</h1>`;
+                myFriends.innerHTML = `<h2 class="friends-show">No Friends To Show</h2>`;
             }
 
         });
@@ -90,4 +90,15 @@ onAuthStateChanged(auth, (user) => {
     else {
         window.location.href = "./index.html";
     }
+});
+
+gsap.from(".my-friends", {
+   scale: 0.5,
+   opacity: 0,
+   duration: 0.5
+});
+
+gsap.from("h1", {
+   y: -500,
+   duration: 0.5
 });

@@ -205,3 +205,9 @@ let counter = document.createElement("span");
       window.location.href = "./index.html";
    }
 });
+
+gsap.from(".f-requests", {
+   scale: 0.5,
+   opacity: 0,
+   duration: 0.5
+});

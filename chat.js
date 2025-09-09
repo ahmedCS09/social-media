@@ -31,7 +31,12 @@ dash2.addEventListener("click", () => {
    window.location.href = "./dashboard.html";
 });
 
+let isClickedBack = false;
+
+// BACK ICON FROM CHAT
 backIcon.addEventListener("click", () => {
+   backIcon.style.display = "none";
+   isClickedBack = true;
 userBox.style.display = "block";
 chatBg2.style.display = "none";
 });
@@ -98,10 +103,6 @@ let getChat = async (user) => {
    }
 }
 
-
-
-
-
 let renderUser = () => {
    userBox.innerHTML = "";
    users.map((user) => {
@@ -159,7 +160,16 @@ else{
             chatBox2.style.display = "block";
             realChat2.style.display = "flex";
             username2.innerHTML = `<span>${user?.displayName}</span>`;
+            if (!isClickedBack)
+            {
                userBox.style.display = "none";
+            }
+            else
+            {
+               userBox.style.display = "block";
+               chatBg2.style.display = "none";
+               backIcon.style.display = "none";
+            }
             }
          });
 
@@ -373,4 +383,10 @@ sendBtn2.addEventListener("click", () => {
       return
    }
    sendChat2(chatBg2.querySelector("input").value);
+});
+
+gsap.from(".topParent", {
+   scale: 0.5,
+   opacity: 0,
+   duration: 0.5
 });

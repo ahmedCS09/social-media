@@ -233,3 +233,18 @@ let renderPosts2 = () => {
 const popover = new bootstrap.Popover('.popover-dismiss', {
   trigger: 'focus'
 });
+
+gsap.from(".card1", {
+   x: -1000,
+   duration: 0.5
+});
+
+gsap.from(".card2", {
+   x: 1000,
+   duration: 0.5
+});
+
+gsap.from("h1", {
+   y: -500,
+   duration: 0.5
+});

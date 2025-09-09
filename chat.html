@@ -23,10 +23,10 @@
       overflow: hidden;
     }
 
-    .topParent
-    {
+    .topParent {
       height: 100dvh;
       width: 100vw;
+      border-radius: 0px;
     }
 
     .parentMost {
@@ -63,8 +63,7 @@
       padding-left: 2%;
     }
 
-    input:focus
-    {
+    input:focus {
       outline: none;
     }
 
@@ -85,7 +84,6 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      animation: slider 1s ease-in-out forwards;
     }
 
     nav {
@@ -134,7 +132,7 @@
       width: 100%;
       height: 8%;
       padding: 5%;
-      border: 0.5px solid rgba(0, 0, 0, 0.2);
+      border-bottom: 0.5px solid rgba(0, 0, 0, 0.2);
     }
 
     .user-card:hover {
@@ -172,7 +170,7 @@
       display: none;
       overflow-y: auto;
       overflow-x: hidden;
-      padding-top: 200px;
+      padding-top: 275px;
       color: rgba(0, 0, 0, 0.5);
       flex-direction: column;
     }
@@ -279,31 +277,17 @@
       top: 0;
     }
 
-    .back-icon
-    {
+    .back-icon {
       display: none;
     }
 
-    .del-msg
-    {
+    .del-msg {
       position: absolute;
       background-color: red;
       top: 10px;
       border-radius: 40%;
       border: 0;
       color: whitesmoke;
-    }
-
-    @keyframes slider {
-      0% {
-        opacity: 0;
-        transform: translateX(-50px);
-      }
-
-      50% {
-        opacity: 1;
-        transform: translateX(0);
-      }
     }
 
     /* MEDIA QUERIES */
@@ -317,10 +301,8 @@
 
     }
 
-    @media(max-width: 1100px) and (min-width: 1000px)
-    {
-      .people
-      {
+    @media(max-width: 1100px) and (min-width: 1000px) {
+      .people {
         font-size: smaller;
       }
     }
@@ -370,14 +352,13 @@
         display: none;
       }
 
-      .right-msg, .left-msg
-      {
+      .right-msg,
+      .left-msg {
         transform: scale(0.8);
         width: 45%;
       }
 
-      .right-msg
-      {
+      .right-msg {
         margin-left: 50%;
       }
 
@@ -423,6 +404,10 @@
         margin-top: -2%;
       }
 
+      .del-msg {
+        transform: scale(0.85);
+      }
+
     }
 
     @media(max-width: 425px) and (min-width: 350px) {
@@ -465,8 +450,7 @@
         font-size: x-small;
       }
 
-      .heading
-      {
+      .heading {
         padding-top: 30px;
       }
     }
@@ -514,72 +498,74 @@
 </head>
 
 <body>
-<div class="topParent">
-  <nav class="navbar navbar-expand-sm">
-    <div class="container-fluid">
-      <div class="nav-chat">
-        <i class="fa-brands fa-whatsapp"></i>
-        <span>Whatsapp</span>
+  <div class="topParent">
+    <nav class="navbar navbar-expand-sm">
+      <div class="container-fluid">
+        <div class="nav-chat">
+          <i class="fa-brands fa-whatsapp"></i>
+          <span>Whatsapp</span>
+        </div>
+
+        <div>
+          <button type="button" class="btn btn-success dash">Dashboard</button>
+        </div>
+
+        <i class="fa-solid fa-backward back-icon" style="color: grey;"></i>
+
+      </div>
+    </nav>
+
+    <div class="parentMost">
+      <div class="vertical">
+        <div class="friends">
+          <i class="fa-solid fa-user-group"></i>
+        </div>
+        <button type="button" class="btn btn-success posts">Your Posts</button>
+        <button type="button" class="btn btn-primary dash2">Dashboard</button>
       </div>
 
-      <div>
-        <button type="button" class="btn btn-success dash">Dashboard</button>
-      </div>
+      <div class="people"></div>
+      <div class="chat-bg">
+        <div class="heading"></div>
+        <div class="msg-area"></div>
+        <div class="real-chat">
+          <input type="text" placeholder="Message here">
 
-      <i class="fa-solid fa-backward back-icon" style="color: grey;"></i>
-
-    </div>
-  </nav>
-
-  <div class="parentMost">
-    <div class="vertical">
-      <div class="friends">
-        <i class="fa-solid fa-user-group"></i>
-      </div>
-      <button type="button" class="btn btn-success posts">Your Posts</button>
-      <button type="button" class="btn btn-primary dash2">Dashboard</button>
-    </div>
-
-    <div class="people"></div>
-    <div class="chat-bg">
-      <div class="heading"></div>
-      <div class="msg-area"></div>
-      <div class="real-chat">
-        <input type="text" placeholder="Message here">
-
-        <button type="button" class="btn btn-dark send liveToastBtn">Send</button>
-        <div class="toast-container position-fixed bottom-0 end-0 p-3">
-          <div class="liveToast toast" role="alert" aria-live="assertive" aria-atomic="true">
-            <div class="toast-body">
-              Message sent!
+          <button type="button" class="btn btn-dark send liveToastBtn">Send</button>
+          <div class="toast-container position-fixed bottom-0 end-0 p-3">
+            <div class="liveToast toast" role="alert" aria-live="assertive" aria-atomic="true">
+              <div class="toast-body">
+                Message sent!
+              </div>
             </div>
           </div>
+
         </div>
 
       </div>
 
-    </div>
+      <div class="chat-bg2">
+        <div class="heading"></div>
+        <div class="msg-area"></div>
+        <div class="real-chat">
+          <input type="text" placeholder="Message here">
 
-    <div class="chat-bg2">
-      <div class="heading"></div>
-      <div class="msg-area"></div>
-      <div class="real-chat">
-        <input type="text" placeholder="Message here">
-        
-        <button type="button" class="btn send liveToastBtn"><i class="text-dark fa-regular fa-paper-plane"></i></button>
-        <div class="toast-container position-fixed bottom-0 end-0 p-3">
-          <div class="liveToast toast" role="alert" aria-live="assertive" aria-atomic="true">
-            <div class="toast-body">
-              Message sent!
+          <button type="button" class="btn send liveToastBtn"><i
+              class="text-dark fa-regular fa-paper-plane"></i></button>
+          <div class="toast-container position-fixed bottom-0 end-0 p-3">
+            <div class="liveToast toast" role="alert" aria-live="assertive" aria-atomic="true">
+              <div class="toast-body">
+                Message sent!
+              </div>
             </div>
           </div>
         </div>
       </div>
     </div>
   </div>
-</div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
   <script src="./chat.js" type="module"></script>
 </body>
 
