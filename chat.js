@@ -37,8 +37,8 @@ let isClickedBack = false;
 backIcon.addEventListener("click", () => {
    backIcon.style.display = "none";
    isClickedBack = true;
-userBox.style.display = "block";
-chatBg2.style.display = "none";
+   userBox.style.display = "block";
+   chatBg2.style.display = "none";
 });
 
 let uid = "";
@@ -90,7 +90,7 @@ let getChat = async (user) => {
             messages.push({ id: doc?.id, ...doc?.data() })
          });
          // messages = messages.sort((a, b) => b?.createdAt - a?.createdAt);
-         
+
          // FOR LARGER SCREEN
          renderChats();
 
@@ -114,62 +114,58 @@ let renderUser = () => {
       userDiv.className = "user-card";
       userDiv.innerHTML = user?.displayName;
 
-// when resizing before clicking on user
-window.addEventListener("resize", () => {
-    if (window.innerWidth > 576) {
+      // when resizing before clicking on user
+      window.addEventListener("resize", () => {
+         if (window.innerWidth > 576) {
 
-        if (chatBg2) {
-            chatBg2.style.display = "none";
-            chatBg.style.display = "block";
-            userBox.style.display = "block";
-        }
-    } else {
-        // For small screens, hide the desktop chat and show the mobile one
-        if (chatBg) {
-            chatBg.style.display = "none";
-        }
+            if (chatBg2) {
+               chatBg2.style.display = "none";
+               chatBg.style.display = "block";
+               userBox.style.display = "block";
+            }
+         } else {
+            // For small screens, hide the desktop chat and show the mobile one
+            if (chatBg) {
+               chatBg.style.display = "none";
+            }
 
-    }
-});
+         }
+      });
 
       userDiv.addEventListener("click", () => {
 
          // when resizing after clicking on user
          window.addEventListener("resize", () => {
 
-if(window.innerWidth > 425)
-{
-   backIcon.style.display = "none";
-}
-else{
-   backIcon.style.display = "block";
-}
-
-            if(window.innerWidth > 576)
-            {
-                chatBg.style.backgroundImage = "url('./Assets/chatting2.jpg')";
-               username.style.display = "block";
-            chatBox.style.display = "block";
-            realChat.style.display = "flex";
-            username.innerHTML = `<span>${user?.displayName}</span>`;
-            }
-            else{
-            chatBg2.style.display = "block";
-               chatBg2.style.backgroundImage = "url('./Assets/chatting2.jpg')";
-               username2.style.display = "block";
-            chatBox2.style.display = "block";
-            realChat2.style.display = "flex";
-            username2.innerHTML = `<span>${user?.displayName}</span>`;
-            if (!isClickedBack)
-            {
-               userBox.style.display = "none";
-            }
-            else
-            {
-               userBox.style.display = "block";
-               chatBg2.style.display = "none";
+            if (window.innerWidth > 425) {
                backIcon.style.display = "none";
             }
+            else {
+               backIcon.style.display = "block";
+            }
+
+            if (window.innerWidth > 576) {
+               chatBg.style.backgroundImage = "url('./Assets/chatting2.jpg')";
+               username.style.display = "block";
+               chatBox.style.display = "block";
+               realChat.style.display = "flex";
+               username.innerHTML = `<span>${user?.displayName}</span>`;
+            }
+            else {
+               chatBg2.style.display = "block";
+               chatBg2.style.backgroundImage = "url('./Assets/chatting2.jpg')";
+               username2.style.display = "block";
+               chatBox2.style.display = "block";
+               realChat2.style.display = "flex";
+               username2.innerHTML = `<span>${user?.displayName}</span>`;
+               if (!isClickedBack) {
+                  userBox.style.display = "none";
+               }
+               else {
+                  userBox.style.display = "block";
+                  chatBg2.style.display = "none";
+                  backIcon.style.display = "none";
+               }
             }
          });
 
@@ -221,29 +217,25 @@ let renderChats = () => {
       let delMsg = document.createElement("button")
       delMsg.innerText = "X";
       delMsg.className = "del-msg";
-      if (msg.from === uid)
-      {
+      if (msg.from === uid) {
          delMsg.style.left = "-23px";
       }
-      else
-      {
+      else {
          delMsg.style.right = "-23px";
       }
-      delMsg.addEventListener("click", async() => {
+      delMsg.addEventListener("click", async () => {
          alert("Message deleted successfully!!");
-await deleteDoc(doc(db, "messages", msg?.id));
+         await deleteDoc(doc(db, "messages", msg?.id));
       });
 
       // SHOW TIME IN CHAT
-      if(msg?.createdAt)
-      {
-      let timeInMins = msg?.createdAt.toMillis();
-      const date = new Date(timeInMins);
-      const formatTime = date.toLocaleTimeString(); 
-      chatDiv.innerHTML = msg?.text + `<span>${formatTime}</span>`;
+      if (msg?.createdAt) {
+         let timeInMins = msg?.createdAt.toMillis();
+         const date = new Date(timeInMins);
+         const formatTime = date.toLocaleTimeString();
+         chatDiv.innerHTML = msg?.text + `<span>${formatTime}</span>`;
       }
-      else
-      {
+      else {
          chatDiv.innerHTML = msg?.text;
       }
       chatDiv.appendChild(delMsg);
@@ -270,30 +262,26 @@ let renderChats2 = () => {
       delMsg.innerText = "X";
       delMsg.className = "del-msg";
 
-      if (msg.from === uid)
-      {
+      if (msg.from === uid) {
          delMsg.style.left = "-23px";
       }
-      else
-      {
+      else {
          delMsg.style.right = "-23px";
       }
 
-      delMsg.addEventListener("click", async() => {
+      delMsg.addEventListener("click", async () => {
          alert("Message deleted successfully!!");
-await deleteDoc(doc(db, "messages", msg?.id));
+         await deleteDoc(doc(db, "messages", msg?.id));
       });
 
-     // SHOW TIME IN CHAT
-      if(msg?.createdAt)
-      {
-      let timeInMins = msg?.createdAt.toMillis();
-      const date = new Date(timeInMins);
-      const formatTime = date.toLocaleTimeString(); 
-      chatDiv.innerHTML = msg?.text + `<span>${formatTime}</span>`;
+      // SHOW TIME IN CHAT
+      if (msg?.createdAt) {
+         let timeInMins = msg?.createdAt.toMillis();
+         const date = new Date(timeInMins);
+         const formatTime = date.toLocaleTimeString();
+         chatDiv.innerHTML = msg?.text + `<span>${formatTime}</span>`;
       }
-      else
-      {
+      else {
          chatDiv.innerHTML = msg?.text;
       }
       chatDiv.appendChild(delMsg);
@@ -326,14 +314,14 @@ let sendChat = async () => {
 
          document.querySelector("input").value = "";
 
-               // TOAST
-const toast = document.querySelector(".liveToast");
+         // TOAST
+         const toast = document.querySelector(".liveToast");
 
-// Check if any toast triggers exist on the page
-if (toast) {
-   const toastBootstrap = bootstrap.Toast.getOrCreateInstance(toast)
-                toastBootstrap.show();
-}
+         // Check if any toast triggers exist on the page
+         if (toast) {
+            const toastBootstrap = bootstrap.Toast.getOrCreateInstance(toast)
+            toastBootstrap.show();
+         }
       });
 
    }
@@ -355,14 +343,14 @@ let sendChat2 = async () => {
 
          chatBg2.querySelector("input").value = "";
 
-                     // TOAST
-const toast = document.querySelector(".liveToast");
+         // TOAST
+         const toast = document.querySelector(".liveToast");
 
-// Check if any toast triggers exist on the page
-if (toast) {
-   const toastBootstrap = bootstrap.Toast.getOrCreateInstance(toast)
-                toastBootstrap.show();
-}
+         // Check if any toast triggers exist on the page
+         if (toast) {
+            const toastBootstrap = bootstrap.Toast.getOrCreateInstance(toast)
+            toastBootstrap.show();
+         }
       });
 
    }

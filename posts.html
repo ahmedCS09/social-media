@@ -63,18 +63,19 @@
             gap: 5px;
         }
 
-        input {
+        .post-text, .post-text2 {
             width: 275px;
             height: 30px;
             border-radius: 20px;
-            background-color: rgb(171, 171, 171);
+            background-color: rgb(184, 184, 184);
             border: 0;
             padding-left: 4%;
             margin-top: 1%;
+            transition: all 0.2s ease-in-out;
         }
 
-        input:hover {
-            background-color: rgb(210, 210, 210);
+        .post-text:hover, .post-text2:hover {
+            background-color: whitesmoke;
             cursor: pointer;
         }
 
@@ -228,7 +229,7 @@
         }
 
         .dashboard2 {
-            top: 75px;
+            top: 65px;
             left: 7px;
             right: unset;
             position: absolute;
@@ -237,6 +238,25 @@
         .card2 {
             width: 30rem;
             height: 30rem;
+        }
+
+        .post-img, .text-btn, .create-btn-img
+        {
+            display: none;
+        }
+
+        .post-img::file-selector-button
+        {
+            background-color: whitesmoke;
+            border: 0;
+            border-radius: 5px;
+            color: rgb(30, 156, 45);
+        }
+
+        .post-img::file-selector-button:hover
+        {
+            cursor: pointer;
+            background-color: rgb(233, 233, 233);
         }
 
         /* MEDIA QUERIES */
@@ -249,7 +269,7 @@
 
         @media(max-width: 850px) {
             .dashboard {
-                top: 75px;
+                top: 65px;
                 left: 4px;
                 right: unset;
                 height: 40px;
@@ -278,7 +298,7 @@
             .message,
             .friends,
             button,
-            .create-btn {
+            .create-btn, .create-btn-img {
                 transform: scale(0.85);
             }
 
@@ -298,7 +318,7 @@
             .message,
             .friends,
             button,
-            .create-btn {
+            .create-btn, .create-btn-img {
                 transform: scale(0.8);
             }
         }
@@ -322,7 +342,7 @@
             }
 
             button,
-            .create-btn {
+            .create-btn, .create-btn-img {
                 transform: scale(0.8);
             }
 
@@ -339,7 +359,7 @@
         @media(max-width: 425px) and (min-width: 249px) {
 
             button,
-            .create-btn {
+            .create-btn, .create-btn-img {
                 transform: scale(0.65);
             }
 
@@ -365,7 +385,6 @@
             .dashboard2
             {
                 left: -8px;
-                top: 75px;
             }
 
         }
@@ -374,7 +393,7 @@
 
             .dashboard2 {
                 left: -12px;
-                top: 75px;
+                top: 55px;
                 transform: scale(0.6);
             }
 
@@ -403,7 +422,7 @@
                 font-size: small;
             }
 
-            button, .create-btn
+            button, .create-btn, .create-btn-img
             {
                 transform: scale(0.6);
             }
@@ -436,7 +455,7 @@
         @media(max-width: 207px) {
             .dashboard2 {
                 left: -18px;
-                top: 75px;
+                top: 55px;
             }
 
             input
@@ -452,7 +471,7 @@
             }
 
             button,
-            .create-btn {
+            .create-btn, .create-btn-img {
                 transform: scale(0.5);
             }
             .items2
@@ -507,7 +526,7 @@ display: none;
                 <i class="fa-brands fa-facebook"></i>
                 <span>facebook</span>
             </div>
-            <button class="navbar-toggler menu-bar" style = "color: white; transform: scale(0.7);" type="button" data-bs-toggle="collapse">
+            <button class="navbar-toggler menu-bar" style = "color: white; transform: scale(0.6);" type="button" data-bs-toggle="collapse">
                 <i class="fa-solid fa-bars"></i>
             </button>
             <div class="items1 d-none d-sm-block" id="navbarSupportedContent">
@@ -559,12 +578,17 @@ display: none;
     <h3 style="text-align: center;" class="username"></h3>
     <div style="display: flex; justify-content: center;">
         <div class="cards">
-            <div class="card card1" style="width: 30rem; height: 7rem;">
+            <div class="card card1" style="width: 30rem; height: auto;">
                 <div class="card-body">
                     <div class="mainDiv">
                         <input type="text" class="post-text" placeholder="What's on your mind?">
+                        <input type="file" class="post-img">
                         <a tabindex="0" class="btn btn-success create-btn popover-dismiss" role="button"
                             data-bs-toggle="popover" data-bs-trigger="click">Create</a>
+                            <a tabindex="0" class="btn btn-success create-btn-img popover-dismiss" role="button"
+                            data-bs-toggle="popover" data-bs-trigger="click">Create</a>
+                            <button type="button" class="btn btn-success img-btn bg-primary">Select existing image</button>
+                            <button type="button" class="btn btn-success text-btn bg-primary">Text the post here</button>
                         <button type="button" class="btn btn-success update-btn">Update</button>
                     </div>
                 </div>
