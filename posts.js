@@ -92,23 +92,23 @@ showBtn.addEventListener("click", async () => {
     }
 })
 
-update2.addEventListener("click", async () => {
-    {
-        try {
-            const q = query(collection(db, "posts"), where("uid", "==", uid));
-            const realTime = await getDocs(q);
-            posts = [];
-            realTime.forEach((doc) => {
-                posts.push({ ...doc.data(), id: doc.id })
-            });
-            renderPosts2();
+// update2.addEventListener("click", async () => {
+//     {
+//         try {
+//             const q = query(collection(db, "posts"), where("uid", "==", uid));
+//             const realTime = await getDocs(q);
+//             posts = [];
+//             realTime.forEach((doc) => {
+//                 posts.push({ ...doc.data(), id: doc.id })
+//             });
+//             renderPosts2();
 
-        }
-        catch (error) {
-            console.log(error);
-        }
-    }
-})
+//         }
+//         catch (error) {
+//             console.log(error);
+//         }
+//     }
+// });
 
 // Declare the popover instance outside of the event listener
 let postImgCountPopover;
@@ -234,15 +234,22 @@ createImg.addEventListener('click', () => {
 
 // UPDATE DATA
 
-let updateData = async (id) => {
+let updateData = async (post) => {
     try {
-        let inputVal = document.querySelector(".post-text2").value;
-        updateDoc(doc(db, "posts", id), {
+        let inputVal = postText2.value;
+        updateDoc(doc(db, "posts", post?.id), {
             text: inputVal
-        }).then((e) => {
-            console.log("POST UPDATED!!");
-            document.querySelector(".post-text2").value = "";
+        }).then(async() => {
+            postText2.value = "";
             update2.style.display = "none";
+
+             const q = query(collection(db, "posts"), where("uid", "==", uid));
+            const realTime = await getDocs(q);
+            posts = [];
+            realTime.forEach((doc) => {
+                posts.push({ ...doc.data(), id: doc.id })
+            });
+            renderPosts2();
         });
     }
     catch (error) {
@@ -252,12 +259,12 @@ let updateData = async (id) => {
 
 // EDIT DATA 2
 
-let editData2 = async (id) => {
-    let findPost = posts.find((post) => post.id === id);
+let editData2 = (post) => {
+    let findPost = posts.find((p) => p?.id === post?.id);
     postText2.value = findPost.text;
     update2.style.display = "flex";
     console.log("clicked");
-    update2.addEventListener("click", () => updateData(findPost.id));
+    update2.addEventListener("click", () => updateData(findPost));
 }
 
 // DELETE DATA 2
